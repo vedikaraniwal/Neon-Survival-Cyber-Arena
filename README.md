@@ -1,5 +1,4 @@
 NEON SURVIVAL — Cyber Arena
-Project folder: Neon-Survival-Cyber-Arena-UPDATED
 
 Neon Survival — Cyber Arena is a futuristic, cyberpunk-inspired top-down survival shooting game built using HTML5, CSS3 and Vanilla JavaScript. The player fights waves of hostile machines, collects power-ups, upgrades weapons and tries to survive for as long as possible.
 This is an independent frontend game project created for learning and demonstration purposes.
