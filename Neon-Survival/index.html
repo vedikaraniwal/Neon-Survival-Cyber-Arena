@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0f" />
+  <title>NEON SURVIVAL — Cyber Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Survival home"><span class="brand-mark">N<span>✦</span></span><span>NEON<span class="brand-light">SURVIVAL</span></span></a>
+      <div class="top-status"><span class="status-dot"></span> SYSTEM ONLINE <span class="top-divider">/</span> SECTOR 07</div>
+      <button class="icon-btn" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen home-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE LAST STAND BEGINS NOW</div>
+          <h1>NEON<br><span>SURVIVAL</span></h1>
+          <p class="hero-sub">THE CITY FELL. THE MACHINES EVOLVED.<br><strong>YOU ARE THE LAST LINE OF DEFENCE.</strong></p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="startBtn"><span>▶</span> DEPLOY INTO ARENA</button>
+            <button class="secondary-btn" id="howBtn">HOW TO PLAY <span>↗</span></button>
+          </div>
+          <div class="loadout-strip">
+            <label>OPERATIVE <select id="characterSelect"><option value="ghost">GHOST-07 · BALANCED</option><option value="viper">VIPER-02 · FAST</option><option value="titan">TITAN-09 · HEAVY</option></select></label>
+            <label>THREAT PROFILE <select id="difficultySelect"><option value="standard">STANDARD</option><option value="hard">HARDCORE</option><option value="easy">RECRUIT</option></select></label>
+          </div>
+          <div class="hero-foot"><span>01 / SURVIVE</span><span>02 / ADAPT</span><span>03 / DOMINATE</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-core"><div class="core-inner">N<span>✦</span></div></div>
+          <div class="scan-ring"></div><div class="crosshair crosshair-one"></div><div class="crosshair crosshair-two"></div>
+          <div class="float-label label-a">THREAT LEVEL <b>CRITICAL</b></div>
+          <div class="float-label label-b">NEURAL LINK <b>CONNECTED</b></div>
+          <div class="float-label label-c">2099 // EARTH</div>
+        </div>
+        <div class="home-bottom">
+          <div class="mini-stat"><span>PERSONAL BEST</span><b id="homeBest">000000</b></div>
+          <div class="mini-stat"><span>OPERATIVE RANK</span><b>ROOKIE <i>01</i></b></div>
+          <div class="mini-stat"><span>MISSION TYPE</span><b>ENDLESS SURVIVAL</b></div>
+          <div class="home-version">BUILD 2.099.07 <span>●</span> VANILLA JS</div>
+        </div>
+      </section>
+
+      <section id="howScreen" class="screen modal-screen hidden">
+        <div class="panel how-panel">
+          <button class="close-btn" id="closeHow">×</button>
+          <div class="eyebrow">FIELD MANUAL / 001</div><h2>HOW TO <span>SURVIVE</span></h2>
+          <div class="control-grid">
+            <div class="control-card"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><p>MOVE YOUR OPERATIVE</p></div>
+            <div class="control-card"><div class="mouse-icon">⌖</div><p>AIM WITH MOUSE</p></div>
+            <div class="control-card"><kbd>CLICK</kbd><p>FIRE WEAPON</p></div>
+            <div class="control-card"><kbd>SPACE</kbd><p>ENERGY PULSE</p></div>
+            <div class="control-card"><kbd>ESC</kbd><p>PAUSE / RESUME</p></div>
+          </div>
+          <p class="manual-note">Eliminate hostile units, collect energy drops and survive each incoming wave. Every fifth wave brings a boss-class threat. Stay mobile.</p>
+          <button class="primary-btn" id="manualStart">UNDERSTOOD — DEPLOY</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <div class="hud-top">
+          <div class="hud-block"><span class="hud-label">OPERATIVE</span><b>GHOST-07</b><small><i class="status-dot"></i> ONLINE</small></div>
+          <div class="hud-center"><span class="hud-label">CURRENT THREAT</span><b id="waveText">WAVE 01</b><div class="wave-track"><span id="waveProgress"></span></div></div>
+          <div class="hud-score"><span class="hud-label">SCORE</span><b id="scoreText">000000</b><small>BEST <span id="bestText">000000</span></small></div>
+          <button class="pause-btn" id="pauseBtn" title="Pause">Ⅱ</button>
+        </div>
+        <div class="arena-wrap">
+          <canvas id="gameCanvas" width="1200" height="700"></canvas>
+          <div class="arena-vignette"></div>
+          <div class="arena-corner corner-tl"></div><div class="arena-corner corner-tr"></div><div class="arena-corner corner-bl"></div><div class="arena-corner corner-br"></div>
+          <div class="boss-warning hidden" id="bossWarning">⚠ BOSS SIGNATURE DETECTED</div>
+          <div class="center-message hidden" id="centerMessage"></div>
+          <div class="pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><div class="eyebrow">SYSTEM HALTED</div><h2>MISSION <span>PAUSED</span></h2><p>Take a breath, operative.</p><button class="primary-btn" id="resumeBtn">RESUME MISSION</button><button class="text-btn" id="quitBtn">ABORT TO MAIN MENU</button></div></div>
+          <div class="upgrade-overlay hidden" id="upgradeOverlay"><div class="upgrade-panel"><div class="eyebrow">WAVE CLEARED / SELECT ONE</div><h2>EVOLVE YOUR <span>ARSENAL</span></h2><div class="upgrade-options" id="upgradeOptions"></div></div></div>
+          <div class="gameover-overlay hidden" id="gameoverOverlay"><div class="gameover-panel"><div class="eyebrow">SIGNAL LOST / OPERATIVE DOWN</div><h2>RUN <span>TERMINATED</span></h2><div class="final-score" id="finalScore">000000</div><div class="final-stats"><div><span>WAVE REACHED</span><b id="finalWave">01</b></div><div><span>ELIMINATIONS</span><b id="finalKills">00</b></div><div><span>SURVIVAL TIME</span><b id="finalTime">00:00</b></div><div><span>ACCURACY</span><b id="finalAccuracy">0%</b></div></div><div class="run-detail" id="runDetail">DAMAGE DEALT: 0 · WEAPON: PHOTON BLASTER</div><div id="achievementNotice" class="record hidden">✦ ACHIEVEMENT UNLOCKED ✦</div><div id="newRecord" class="record hidden">✦ NEW PERSONAL BEST ✦</div><button class="primary-btn" id="retryBtn">↻ RE-ENTER ARENA</button><button class="text-btn" id="homeBtn">RETURN TO BASE</button></div></div>
+        </div>
+        <div class="hud-bottom">
+          <div class="health-module"><div class="module-head"><span>VITALS</span><b id="healthNumber">100 / 100</b></div><div class="bar-track health-track"><span id="healthFill"></span></div><div class="module-foot"><span>HP</span><span id="shieldStatus">SHIELD OFFLINE</span></div></div>
+          <div class="ability-module"><div class="ability-key">SPACE</div><div><b>NEURAL PULSE</b><small id="pulseStatus">READY · PUSH BACK HOSTILES</small></div><div class="pulse-meter"><span id="pulseFill"></span></div></div>
+          <div class="combat-module"><span>ELIMINATIONS</span><b id="killText">000</b><span class="weapon-name" id="weaponName">◆ PHOTON BLASTER <i>1 / Q</i></span></div>
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast"></div>
+    <footer><span>© 2099 NEON DEFENCE INITIATIVE</span><span>UNAUTHORISED ACCESS WILL BE TERMINATED</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
